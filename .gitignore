@@ -1,0 +1,7 @@
+# المفاتيح لا تدخل Git أبدًا
+.env
+
+.venv/
+__pycache__/
+.pytest_cache/
+logs/*.jsonl

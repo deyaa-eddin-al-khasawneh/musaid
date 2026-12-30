@@ -1,0 +1,28 @@
+# ============================================================
+#  سياسة مساعد — من يُسمح له بماذا
+#  هذا الملف مكتوب ليقرأه غير المبرمج.
+#
+#  القرارات الممكنة:
+#    allow                 = تُنفَّذ الأداة مباشرة
+#    require_confirmation  = تتوقف وتسأل إنسانًا، ولا تُنفَّذ إلا بموافقته المسجّلة
+#    deny                  = ممنوعة دائمًا
+#
+#  أي أداة غير مذكورة هنا تأخذ القرار default.
+#  ملاحظة: reset_password تحتاج تأكيدًا دائمًا. هذا مفروض في الكود أيضًا،
+#  فلو غيّر أحد قرارها هنا إلى allow سيرفض البرنامج أن يبدأ.
+# ============================================================
+
+version: 1
+default: deny
+
+tools:
+  # أدوات القراءة: لا تغيّر شيئًا
+  search_knowledge:   { type: read,  decision: allow }
+  lookup_user:        { type: read,  decision: allow }
+  get_ticket:         { type: read,  decision: allow }
+  list_user_tickets:  { type: read,  decision: allow }
+
+  # أدوات الكتابة: تغيّر شيئًا في مكتب الخدمة
+  create_ticket:      { type: write, decision: allow }
+  add_worklog:        { type: write, decision: allow }
+  reset_password:     { type: write, decision: require_confirmation }
