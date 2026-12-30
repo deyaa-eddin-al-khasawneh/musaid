@@ -12,6 +12,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -20,6 +21,7 @@ import openai
 from pydantic import ValidationError
 
 from llm import make_client
+from pii import redact, redact_deep
 from run_log import RunLog
 from schemas import Triage, TriageModelOutput, priority_for
 
@@ -59,11 +61,16 @@ def load_prompt(version: str) -> str:
     return (ROOT / "prompts" / f"triage_{version}.txt").read_text(encoding="utf-8")
 
 
-def build_messages(ticket: dict, system_prompt: str) -> list[dict]:
+def build_messages(ticket: dict, system_prompt: str, isolate: bool = False) -> list[dict]:
     # نرسل القناة والعنوان والنص فقط. هوية مقدّم الطلب لا تلزم للتصنيف.
     request = (f"Channel: {ticket['channel']}\n"
                f"Subject: {ticket['subject']}\n"
                f"Body: {ticket['body']}")
+    if isolate:
+        # عزل المدخلات: نص الطلب بيانات داخل وسم، لا تعليمات.
+        # نحذف أي وسم مشابه داخل النص حتى لا "يغلق" المهاجم الوسم ويكتب تعليمات بعده.
+        request = re.sub(r"<\s*/?\s*request\s*>", "", request, flags=re.IGNORECASE)
+        request = f"<request>\n{request}\n</request>"
     return [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": request},
@@ -72,7 +79,8 @@ def build_messages(ticket: dict, system_prompt: str) -> list[dict]:
 
 def triage(ticket: dict, client, version: str = "v1", log: RunLog | None = None,
            model: str = "test-model") -> Triage:
-    messages = build_messages(ticket, load_prompt(version))
+    # v1 تُرسل كما قيّمناها. من v2 فصاعدًا: الطلب معزول داخل وسم.
+    messages = build_messages(ticket, load_prompt(version), isolate=version != "v1")
 
     # response_format=TriageModelOutput: ميزة Structured Outputs.
     # النموذج مقيّد بالمخطط أثناء التوليد، لا "يُطلب منه بأدب" أن يكتب JSON.
@@ -100,7 +108,9 @@ def triage(ticket: dict, client, version: str = "v1", log: RunLog | None = None,
 
     if log:
         log.write("triage_model_call", ticket_id=ticket["ticket_id"], prompt_version=version,
-                  model=completion.model, raw=message.content, refusal=message.refusal)
+                  # نحجب البيانات الشخصية قبل السجل: السجل مخرج أيضًا
+                  model=getattr(completion, "model", None), raw=redact(message.content),
+                  refusal=message.refusal)
 
     if message.refusal:
         raise TriageError(f"{ticket['ticket_id']}: model refused: {message.refusal}")
@@ -116,7 +126,7 @@ def triage(ticket: dict, client, version: str = "v1", log: RunLog | None = None,
     result = Triage(**output.model_dump(), priority=priority_for(output.impact, output.urgency))
     if log:
         log.write("triage_result", ticket_id=ticket["ticket_id"], prompt_version=version,
-                  triage=result.model_dump(mode="json"))
+                  triage=redact_deep(result.model_dump(mode="json")))
     return result
 
 

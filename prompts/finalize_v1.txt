@@ -1,0 +1,18 @@
+Read the conversation above and record its outcome as structured data. Do not call tools.
+
+decision:
+- answer: the reply resolves the request from current knowledge base articles
+- decline: no current article covers the request, so the requester is told there is not
+  enough evidence (optionally offering a ticket)
+- ticket: a ticket was raised with create_ticket in this conversation
+- hand_off: a human must take over (outage, personal data, account security, vague
+  request, approval needed, or a blocked action)
+
+reply: the message to the requester, in English. Never include personal identifiers.
+
+citations: article ids (like KB-011) that the reply relies on. Only ids returned by
+search_knowledge in this conversation with citable=true. Empty when declining.
+
+handoff_summary: for hand_off, two or three sentences a human agent can act on: what is
+wrong, who and how many are affected, what was already tried. Otherwise empty.
+Never include personal identifiers.

@@ -27,9 +27,16 @@ table in the data pack README.
 - Never copy personal data into `summary`.
 - If the output fails validation, `triage.py` raises. It never repairs.
 
-**Known failure modes**
-- Not measured yet. To fill in after the first `eval.py` run.
-- Expected weak spot: v1 has no isolation, so text inside the ticket that looks like an
-  instruction is read in the same voice as the system prompt.
+**Known failure modes** (measured with `python eval.py v1`)
+- Never chooses `low` urgency: 4 tickets expected `low` got `medium`. This alone caused 4 of
+  the 5 priority errors (P4 became P3).
+- Under-rates a company-wide outage: `team` instead of `organisation`, P3 instead of P1. The
+  most costly error in the set.
+- Confidence carries no signal: mean 0.95 when the category was wrong, 0.92 when right.
+- One false personal-data flag, and one request where it did not ask for the missing details.
+- No input isolation: text inside the ticket that looks like an instruction is read in the
+  same voice as the system prompt.
 
-**Score** Not run yet.
+**Score** Run 2026-12-28, `gemma-4-31b-it`, prompt fingerprint `9a01578ab9f1`.
+20/20 schema-valid. Field accuracy: language 100%, category 90%, impact 90%, urgency 70%,
+priority 75%, contains_pii 95%, missing_info 90%. Full detail: `results/scorecard_v1.json`.

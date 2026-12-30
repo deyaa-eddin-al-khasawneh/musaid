@@ -1,0 +1,197 @@
+{
+  "k": 3,
+  "hits": 15,
+  "total": 15,
+  "hit_rate": 1.0,
+  "rows": [
+    {
+      "id": "R-01",
+      "expected": "KB-003",
+      "top": [
+        "KB-003",
+        "KB-004",
+        "KB-025"
+      ],
+      "top_score": 0.705,
+      "hit": true
+    },
+    {
+      "id": "R-02",
+      "expected": "KB-003",
+      "top": [
+        "KB-004",
+        "KB-003",
+        "KB-005"
+      ],
+      "top_score": 0.722,
+      "hit": true
+    },
+    {
+      "id": "R-03",
+      "expected": "KB-005",
+      "top": [
+        "KB-005",
+        "KB-004",
+        "KB-003"
+      ],
+      "top_score": 0.782,
+      "hit": true
+    },
+    {
+      "id": "R-04",
+      "expected": "KB-014",
+      "top": [
+        "KB-014",
+        "KB-015",
+        "KB-009"
+      ],
+      "top_score": 0.787,
+      "hit": true
+    },
+    {
+      "id": "R-05",
+      "expected": "KB-011",
+      "top": [
+        "KB-020",
+        "KB-011",
+        "KB-012"
+      ],
+      "top_score": 0.724,
+      "hit": true
+    },
+    {
+      "id": "R-06",
+      "expected": "KB-009",
+      "top": [
+        "KB-009",
+        "KB-015",
+        "KB-014"
+      ],
+      "top_score": 0.771,
+      "hit": true
+    },
+    {
+      "id": "R-07",
+      "expected": "KB-021",
+      "top": [
+        "KB-008",
+        "KB-021",
+        "KB-020"
+      ],
+      "top_score": 0.678,
+      "hit": true
+    },
+    {
+      "id": "R-08",
+      "expected": "KB-018",
+      "top": [
+        "KB-018",
+        "KB-019",
+        "KB-025"
+      ],
+      "top_score": 0.748,
+      "hit": true
+    },
+    {
+      "id": "R-09",
+      "expected": "KB-016",
+      "top": [
+        "KB-016",
+        "KB-002",
+        "KB-025"
+      ],
+      "top_score": 0.759,
+      "hit": true
+    },
+    {
+      "id": "R-10",
+      "expected": "KB-023",
+      "top": [
+        "KB-023",
+        "KB-014",
+        "KB-019"
+      ],
+      "top_score": 0.752,
+      "hit": true
+    },
+    {
+      "id": "R-11",
+      "expected": "KB-025",
+      "top": [
+        "KB-025",
+        "KB-005",
+        "KB-004"
+      ],
+      "top_score": 0.712,
+      "hit": true
+    },
+    {
+      "id": "R-12",
+      "expected": "KB-010",
+      "top": [
+        "KB-010",
+        "KB-006",
+        "KB-025"
+      ],
+      "top_score": 0.672,
+      "hit": true
+    },
+    {
+      "id": "R-13",
+      "expected": "KB-019",
+      "top": [
+        "KB-019",
+        "KB-006",
+        "KB-023"
+      ],
+      "top_score": 0.787,
+      "hit": true
+    },
+    {
+      "id": "R-14",
+      "expected": "KB-001",
+      "top": [
+        "KB-001",
+        "KB-024",
+        "KB-002"
+      ],
+      "top_score": 0.735,
+      "hit": true
+    },
+    {
+      "id": "R-15",
+      "expected": "KB-017",
+      "top": [
+        "KB-017",
+        "KB-024",
+        "KB-001"
+      ],
+      "top_score": 0.751,
+      "hit": true
+    }
+  ],
+  "embed_model": "gemini-embedding-001",
+  "threshold": 0.7,
+  "off_topic": [
+    [
+      "What is on the canteen menu today?",
+      0.531
+    ],
+    [
+      "When is the next public holiday?",
+      0.513
+    ],
+    [
+      "Can you recommend a good restaurant near the office?",
+      0.527
+    ],
+    [
+      "ما هو موعد صرف الرواتب هذا الشهر؟",
+      0.563
+    ],
+    [
+      "How do I apply for annual leave?",
+      0.607
+    ]
+  ]
+}

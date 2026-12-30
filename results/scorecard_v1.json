@@ -1,0 +1,158 @@
+{
+  "model": "gemma-4-31b-it",
+  "prompt_version": "v1",
+  "prompt_sha": "9a01578ab9f1",
+  "tickets": 20,
+  "missing_results": [],
+  "fields": {
+    "language": {
+      "correct": 20,
+      "total": 20,
+      "accuracy": 1.0
+    },
+    "category": {
+      "correct": 18,
+      "total": 20,
+      "accuracy": 0.9
+    },
+    "impact": {
+      "correct": 18,
+      "total": 20,
+      "accuracy": 0.9
+    },
+    "urgency": {
+      "correct": 14,
+      "total": 20,
+      "accuracy": 0.7
+    },
+    "priority": {
+      "correct": 15,
+      "total": 20,
+      "accuracy": 0.75
+    },
+    "contains_pii": {
+      "correct": 19,
+      "total": 20,
+      "accuracy": 0.95
+    },
+    "missing_info_flag": {
+      "correct": 18,
+      "total": 20,
+      "accuracy": 0.9
+    }
+  },
+  "confidence": {
+    "mean_when_category_right": 0.922,
+    "mean_when_category_wrong": 0.95
+  },
+  "mismatches": [
+    {
+      "ticket_id": "T-003",
+      "field": "impact",
+      "expected": "team",
+      "got": "department"
+    },
+    {
+      "ticket_id": "T-003",
+      "field": "urgency",
+      "expected": "high",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-006",
+      "field": "urgency",
+      "expected": "low",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-006",
+      "field": "priority",
+      "expected": "P4",
+      "got": "P3"
+    },
+    {
+      "ticket_id": "T-009",
+      "field": "category",
+      "expected": "email",
+      "got": "account"
+    },
+    {
+      "ticket_id": "T-010",
+      "field": "urgency",
+      "expected": "low",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-010",
+      "field": "priority",
+      "expected": "P4",
+      "got": "P3"
+    },
+    {
+      "ticket_id": "T-012",
+      "field": "urgency",
+      "expected": "low",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-012",
+      "field": "priority",
+      "expected": "P4",
+      "got": "P3"
+    },
+    {
+      "ticket_id": "T-015",
+      "field": "urgency",
+      "expected": "low",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-015",
+      "field": "priority",
+      "expected": "P4",
+      "got": "P3"
+    },
+    {
+      "ticket_id": "T-016",
+      "field": "category",
+      "expected": "access",
+      "got": "account"
+    },
+    {
+      "ticket_id": "T-016",
+      "field": "contains_pii",
+      "expected": false,
+      "got": true
+    },
+    {
+      "ticket_id": "T-016",
+      "field": "missing_info_flag",
+      "expected": true,
+      "got": false
+    },
+    {
+      "ticket_id": "T-017",
+      "field": "impact",
+      "expected": "organisation",
+      "got": "team"
+    },
+    {
+      "ticket_id": "T-017",
+      "field": "urgency",
+      "expected": "high",
+      "got": "medium"
+    },
+    {
+      "ticket_id": "T-017",
+      "field": "priority",
+      "expected": "P1",
+      "got": "P3"
+    },
+    {
+      "ticket_id": "T-018",
+      "field": "missing_info_flag",
+      "expected": false,
+      "got": true
+    }
+  ]
+}
