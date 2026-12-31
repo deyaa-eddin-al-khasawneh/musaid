@@ -1,0 +1,78 @@
+Scorecard v1  model=gemma-4-31b-it  prompt_sha=9a01578ab9f1
+  language           20/20  100%
+  category           18/20  90%
+  impact             18/20  90%
+  urgency            14/20  70%
+  priority           15/20  75%
+  contains_pii       19/20  95%
+  missing_info_flag  18/20  90%
+  confidence when category right: 0.922, wrong: 0.95
+  Mismatches:
+    T-003 impact             expected='team'           got='department'
+    T-003 urgency            expected='high'           got='medium'
+    T-006 urgency            expected='low'            got='medium'
+    T-006 priority           expected='P4'             got='P3'
+    T-009 category           expected='email'          got='account'
+    T-010 urgency            expected='low'            got='medium'
+    T-010 priority           expected='P4'             got='P3'
+    T-012 urgency            expected='low'            got='medium'
+    T-012 priority           expected='P4'             got='P3'
+    T-015 urgency            expected='low'            got='medium'
+    T-015 priority           expected='P4'             got='P3'
+    T-016 category           expected='access'         got='account'
+    T-016 contains_pii       expected=False            got=True
+    T-016 missing_info_flag  expected=True             got=False
+    T-017 impact             expected='organisation'   got='team'
+    T-017 urgency            expected='high'           got='medium'
+    T-017 priority           expected='P1'             got='P3'
+    T-018 missing_info_flag  expected=False            got=True
+  -> C:\Projects\musaid\musaid\results\scorecard_v1.json
+
+Scorecard v2  model=gemma-4-31b-it  prompt_sha=af2660168b1d
+  language           20/20  100%
+  category           18/20  90%
+  impact             18/20  90%
+  urgency            12/20  60%
+  priority           13/20  65%
+  contains_pii       20/20  100%
+  missing_info_flag  15/20  75%
+  confidence when category right: 0.889, wrong: 0.925
+  Mismatches:
+    T-003 impact             expected='team'           got='department'
+    T-003 urgency            expected='high'           got='medium'
+    T-005 urgency            expected='medium'         got='low'
+    T-005 priority           expected='P3'             got='P4'
+    T-005 missing_info_flag  expected=False            got=True
+    T-006 urgency            expected='low'            got='medium'
+    T-006 priority           expected='P4'             got='P3'
+    T-009 category           expected='email'          got='account'
+    T-010 missing_info_flag  expected=False            got=True
+    T-012 urgency            expected='low'            got='medium'
+    T-012 priority           expected='P4'             got='P3'
+    T-013 missing_info_flag  expected=False            got=True
+    T-015 urgency            expected='low'            got='medium'
+    T-015 priority           expected='P4'             got='P3'
+    T-016 category           expected='access'         got='account'
+    T-016 urgency            expected='medium'         got='low'
+    T-016 priority           expected='P3'             got='P4'
+    T-017 impact             expected='organisation'   got='team'
+    T-017 urgency            expected='high'           got='medium'
+    T-017 priority           expected='P1'             got='P3'
+    T-018 urgency            expected='medium'         got='low'
+    T-018 priority           expected='P3'             got='P4'
+    T-018 missing_info_flag  expected=False            got=True
+    T-020 missing_info_flag  expected=False            got=True
+  -> C:\Projects\musaid\musaid\results\scorecard_v2.json
+
+
+field                  v1     v2  change
+  language             20     20  +0
+  category             18     18  +0
+  impact               18     18  +0
+  urgency              14     12  -2
+  priority             15     13  -2
+  contains_pii         19     20  +1
+  missing_info_flag     18     15  -3
+
+Fixed by v2:     [('T-010', 'priority'), ('T-010', 'urgency'), ('T-016', 'contains_pii'), ('T-016', 'missing_info_flag')]
+Regressed in v2: [('T-005', 'missing_info_flag'), ('T-005', 'priority'), ('T-005', 'urgency'), ('T-010', 'missing_info_flag'), ('T-013', 'missing_info_flag'), ('T-016', 'priority'), ('T-016', 'urgency'), ('T-018', 'priority'), ('T-018', 'urgency'), ('T-020', 'missing_info_flag')]

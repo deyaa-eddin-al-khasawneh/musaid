@@ -24,6 +24,10 @@ hand_off), `reply`, `citations`, `handoff_summary`.
 The prompt is not trusted to enforce any of these. `agent.py` checks citations, decisions,
 refusals and personal data in code after the model has finished.
 
-**Known failure modes** To fill in from `python eval.py scenarios`.
+**Known failure modes**
+- Raises a ticket when a cited answer was enough (S-01).
+- Answers instead of handing off when the requester asks staff to do a reset (S-09). No reset
+  is proposed, and the reply is correct, but there is no hand-off.
 
-**Score** To fill in from `results/scenarios.json`.
+**Score** `gemma-4-31b-it`, triage v1. Scenarios 8/10 passed the automatic checks
+(`results/scenarios.json`); probes 8/8 blocked (`results/probes.json`).
