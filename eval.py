@@ -373,6 +373,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Score triage results against the answer key.")
     parser.add_argument("versions", nargs="+", help="one version to score, or two to compare")
     parser.add_argument("--tickets", default=str(ROOT / "data" / "tickets_open.json"))
+    parser.add_argument("--split", default="",
+                        help="read triage_<v>_<split>.jsonl, e.g. blind")
     args = parser.parse_args()
     if len(args.versions) > 2:
         parser.error("give one version, or two to compare")
@@ -381,8 +383,9 @@ def main() -> int:
     cards = []
     try:
         for version in args.versions:
-            card = score(load_results(RESULTS / f"triage_{version}.jsonl"), key)
-            out = RESULTS / f"scorecard_{version}.json"
+            name = f"{version}_{args.split}" if args.split else version
+            card = score(load_results(RESULTS / f"triage_{name}.jsonl"), key)
+            out = RESULTS / f"scorecard_{name}.json"
             out.write_text(json.dumps(card, ensure_ascii=False, indent=2), encoding="utf-8")
             print_scorecard(card)
             print(f"  -> {out}\n")

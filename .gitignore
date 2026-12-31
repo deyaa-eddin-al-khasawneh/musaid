@@ -5,3 +5,6 @@
 __pycache__/
 .pytest_cache/
 logs/*.jsonl
+
+# الطلبات المحجوزة: تبقى على الجهاز فقط
+data/tickets_blind.json

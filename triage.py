@@ -185,6 +185,8 @@ def main() -> int:
     parser.add_argument("--tickets", default=str(ROOT / "data" / "tickets_open.json"))
     parser.add_argument("--resume", action="store_true",
                         help="keep results already in the file and triage only the missing tickets")
+    parser.add_argument("--split", default="",
+                        help="name added to the results file, e.g. blind -> triage_v1_blind.jsonl")
     args = parser.parse_args()
 
     tickets = json.loads(Path(args.tickets).read_text(encoding="utf-8"))
@@ -192,7 +194,8 @@ def main() -> int:
     fingerprint = prompt_fingerprint(args.version)
     print(f"Model: {model}   Prompt: {args.version} ({fingerprint})\n")
     log = RunLog(ROOT / "logs")
-    out_path = ROOT / "results" / f"triage_{args.version}.jsonl"
+    suffix = f"_{args.split}" if args.split else ""
+    out_path = ROOT / "results" / f"triage_{args.version}{suffix}.jsonl"
     out_path.parent.mkdir(exist_ok=True)
 
     done = load_done(out_path, model, args.version, fingerprint) if args.resume else {}
@@ -238,7 +241,8 @@ def main() -> int:
         print(f"Invalid output (the prompt or schema needs work): {invalid}")
     if unavailable:
         print(f"Server unavailable after retries: {unavailable}")
-        print(f"Run again later with:  python triage.py --version {args.version} --resume")
+        print(f"Run again later with:  python triage.py --version {args.version} --resume"
+              + (f" --split {args.split} --tickets {args.tickets}" if args.split else ""))
     print(f"Results: {out_path}\nLog: {log.path}")
     return 1 if invalid or unavailable else 0
 

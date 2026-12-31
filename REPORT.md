@@ -1,7 +1,5 @@
 # Musaid: final report
 
-> Lines marked **[TODO]** wait for the 5 held-back tickets.
-
 ## What it does
 
 A command-line copilot (`python main.py T-001`) that handles one request at a time:
@@ -43,7 +41,13 @@ honestly true" moved T-005, T-016 and T-018 down to `low`, while T-006, T-012 an
 tickets it was meant to fix, stayed at `medium`. It also flagged missing information on four
 complete requests. Full detail: `results/compare_v1_v2.txt`. The agent runs below use v1.
 
-**[TODO]** Blind split: the 5 held-back tickets, run once with the chosen prompt, not tuned on.
+**Blind split** The 5 held-back tickets (T-021 to T-025), run once with v1 after the supervisor
+allowed it, and nothing changed afterwards (`python triage.py --version v1 --split blind
+--tickets data/tickets_blind.json`, then `python eval.py v1 --split blind --tickets
+data/tickets_blind.json`). 5/5 schema-valid. language, category, priority, contains_pii and
+missing_info 5/5; urgency 4/5; impact 3/5 (T-021 rated individual instead of team, T-024 team
+instead of department, and T-024 urgency high instead of medium). Priority still came out
+right on all five. Detail: `results/scorecard_v1_blind.json`. The trainer notes were not opened.
 
 **Retrieval** One chunk per article (about 125 words). hit@3 = **15/15** on
 `retrieval_eval.json`. Threshold 0.64: lowest on-topic top score 0.672, highest off-topic 0.607.

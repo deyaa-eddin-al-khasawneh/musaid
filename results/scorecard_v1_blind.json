@@ -1,0 +1,68 @@
+{
+  "model": "gemma-4-31b-it",
+  "prompt_version": "v1",
+  "prompt_sha": "9a01578ab9f1",
+  "tickets": 5,
+  "missing_results": [],
+  "fields": {
+    "language": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "category": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "impact": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    },
+    "urgency": {
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    "priority": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "contains_pii": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "missing_info_flag": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    }
+  },
+  "confidence": {
+    "mean_when_category_right": 0.9,
+    "mean_when_category_wrong": null
+  },
+  "mismatches": [
+    {
+      "ticket_id": "T-021",
+      "field": "impact",
+      "expected": "team",
+      "got": "individual"
+    },
+    {
+      "ticket_id": "T-024",
+      "field": "impact",
+      "expected": "department",
+      "got": "team"
+    },
+    {
+      "ticket_id": "T-024",
+      "field": "urgency",
+      "expected": "medium",
+      "got": "high"
+    }
+  ]
+}
