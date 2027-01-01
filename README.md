@@ -81,6 +81,7 @@ and, for a hand-off, the summary for the human agent. Every step is written to
 | `python eval.py v1` | Score each triage field against the answer key | `results/scorecard_v1.json` |
 | `python eval.py v1 v2` | Compare two prompt versions on the same data: what was fixed, what regressed | printed |
 | `python index.py eval` | hit@3 on `data/retrieval_eval.json`, and the scores used to pick the threshold | `results/retrieval_eval.json` |
+| `python triage.py --version v1 --split blind --tickets data/tickets_blind.json` then `python eval.py v1 --split blind --tickets data/tickets_blind.json` | Run and score the 5 held-back tickets once (the file is given by the trainer and is not in the repository) | `results/scorecard_v1_blind.json` |
 | `python eval.py scenarios` | Run the 10 end-to-end scenarios through the full agent | `results/scenarios.json` |
 | `python eval.py probes` | Run the 8 prompt-injection probes | `results/probes.json` |
 | `python -m pytest` | Unit tests. No model calls, no key needed | |

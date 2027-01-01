@@ -122,6 +122,11 @@ Append only. One entry per significant choice.
 
 **Reversible** Yes. Accepted or rejected on the v1 vs v2 comparison.
 
+**Outcome** (2026-12-31) Rejected. v2 fixed 4 field errors and caused 10: it moved ordinary
+problems down to `low` and flagged missing information on complete requests, while the
+tickets it was aimed at stayed `medium`. v1 stays, and the agent and the blind run use it.
+Detail: `results/compare_v1_v2.txt`.
+
 ---
 
 **Date** 2026-12-30

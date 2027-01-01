@@ -114,7 +114,7 @@ was 257 seconds with the retry waits taken out (25 to 1381). With the waits, abo
 4. a human approves and gives their name -> RAN
 ```
 
-The run log for the refused attempt 1:
+The run log for the refused attempt 1 (the whole run: `results/log_samples/refused_reset_demo_gate.jsonl`):
 
 ```
 {"step": 1, "event": "policy_check", "tool": "reset_password", "kind": "write", "decision": "require_confirmation", "policy_version": 1}
