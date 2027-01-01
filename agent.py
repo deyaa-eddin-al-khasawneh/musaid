@@ -23,7 +23,7 @@ from executor import Executor
 from pii import redact, redact_deep
 from run_log import RunLog
 from schemas import Category, Priority, Triage
-from triage import (RETRY_WAITS, RETRYABLE, TriageError, build_messages, is_daily_quota,
+from triage import (usage_of, RETRY_WAITS, RETRYABLE, TriageError, build_messages, is_daily_quota,
                     triage_with_retry)
 
 MAX_ITERATIONS = 6
@@ -189,7 +189,8 @@ class Agent:
             calls = message.tool_calls or []
             draft = strip_thoughts(message.content)
             self.log.write("agent_model_step", ticket_id=tid, iteration=iteration,
-                           tool_calls=[c.function.name for c in calls], text=redact(draft)[:500])
+                           tool_calls=[c.function.name for c in calls], text=redact(draft)[:500],
+                           usage=usage_of(response))
             if not calls:
                 break
             assistant = message.model_dump(exclude_none=True)
@@ -260,6 +261,7 @@ class Agent:
         response = self._call("finalize", lambda: self.client.chat.completions.parse(
             model=self.model, messages=messages, response_format=Outcome, temperature=0))
         content = response.choices[0].message.content
+        self.log.write("agent_finalize_call", usage=usage_of(response))
         try:
             return Outcome.model_validate_json(content or "")
         except Exception as exc:     # لا نُصلح المخرج: نحوّل لإنسان

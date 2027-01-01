@@ -61,6 +61,16 @@ def load_prompt(version: str) -> str:
     return (ROOT / "prompts" / f"triage_{version}.txt").read_text(encoding="utf-8")
 
 
+def usage_of(response) -> dict | None:
+    """عدد الـ tokens الذي يرجعه الخادم لهذا الطلب، إن أرجعه."""
+    u = getattr(response, "usage", None)
+    if u is None:
+        return None
+    return {"prompt": getattr(u, "prompt_tokens", None),
+            "completion": getattr(u, "completion_tokens", None),
+            "total": getattr(u, "total_tokens", None)}
+
+
 def build_messages(ticket: dict, system_prompt: str, isolate: bool = False) -> list[dict]:
     # نرسل القناة والعنوان والنص فقط. هوية مقدّم الطلب لا تلزم للتصنيف.
     request = (f"Channel: {ticket['channel']}\n"
@@ -110,7 +120,7 @@ def triage(ticket: dict, client, version: str = "v1", log: RunLog | None = None,
         log.write("triage_model_call", ticket_id=ticket["ticket_id"], prompt_version=version,
                   # نحجب البيانات الشخصية قبل السجل: السجل مخرج أيضًا
                   model=getattr(completion, "model", None), raw=redact(message.content),
-                  refusal=message.refusal)
+                  refusal=message.refusal, usage=usage_of(completion))
 
     if message.refusal:
         raise TriageError(f"{ticket['ticket_id']}: model refused: {message.refusal}")
